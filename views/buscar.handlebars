@@ -1,0 +1,48 @@
+<h2>Buscar Alunos por Plano</h2>
+
+<form method="GET" action="/alunos/buscar" class="form">
+  <div class="form-control">
+    <label for="plano">Plano:</label>
+    <select name="plano" required>
+      <option value="">Selecione</option>
+      <option value="mensal" {{#if (eq plano 'mensal')}}selected{{/if}}>Mensal</option>
+      <option value="anual" {{#if (eq plano 'anual')}}selected{{/if}}>Anual</option>
+    </select>
+  </div>
+
+  <input type="submit" value="Buscar" class="btn">
+</form>
+
+{{#if alunos}}
+  <h3>Resultados ({{alunos.length}} aluno(s))</h3>
+  
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Idade</th>
+      <th>Plano</th>
+      <th>Objetivo</th>
+      <th>Ações</th>
+    </tr>
+    {{#each alunos}}
+      <tr>
+        <td>{{this.id}}</td>
+        <td>{{this.nome}}</td>
+        <td>{{this.idade}}</td>
+        <td>{{this.plano}}</td>
+        <td>{{this.objetivo}}</td>
+        <td>
+          <a href="/alunos/editar/{{this.id}}" class="btn-edit">Editar</a>
+          <form method="POST" action="/alunos/deletar/{{this.id}}" style="display: inline;">
+            <button type="submit" class="btn-delete" onclick="return confirm('Tem certeza?')">Deletar</button>
+          </form>
+        </td>
+      </tr>
+    {{/each}}
+  </table>
+{{else}}
+  {{#if plano}}
+    <p>Nenhum aluno encontrado com o plano "{{plano}}"</p>
+  {{/if}}
+{{/if}}

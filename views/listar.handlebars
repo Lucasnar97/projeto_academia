@@ -1,0 +1,33 @@
+<h2>Lista de Alunos</h2>
+
+{{#if alunos}}
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Idade</th>
+      <th>Plano</th>
+      <th>Objetivo</th>
+      <th>Ações</th>
+    </tr>
+    {{#each alunos}}
+      <tr>
+        <td>{{this.id}}</td>
+        <td>{{this.nome}}</td>
+        <td>{{this.idade}}</td>
+        <td>{{this.plano}}</td>
+        <td>{{this.objetivo}}</td>
+        <td>
+          <a href="/alunos/editar/{{this.id}}" class="btn-edit">Editar</a>
+          <form method="POST" action="/alunos/deletar/{{this.id}}" style="display: inline;">
+            <button type="submit" class="btn-delete" onclick="return confirm('Tem certeza?')">Deletar</button>
+          </form>
+        </td>
+      </tr>
+    {{/each}}
+  </table>
+{{else}}
+  <p>Nenhum aluno cadastrado</p>
+{{/if}}
+
+<a href="/alunos/criar" class="btn">Cadastrar Novo Aluno</a>

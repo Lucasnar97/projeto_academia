@@ -1,0 +1,35 @@
+<h2>Editar Aluno</h2>
+
+<form action="/alunos/editar/{{aluno.id}}" method="POST" class="form">
+  <div class="form-control">
+    <label for="nome">Nome:</label>
+    <input type="text" name="nome" value="{{aluno.nome}}" required>
+  </div>
+
+  <div class="form-control">
+    <label for="idade">Idade:</label>
+    <input type="number" name="idade" value="{{aluno.idade}}" required>
+  </div>
+
+  <div class="form-control">
+    <label for="plano">Plano:</label>
+    <select name="plano" required>
+      <option value="">Selecione</option>
+      <option value="mensal" {{#if (eq aluno.plano 'mensal')}}selected{{/if}}>Mensal</option>
+      <option value="anual" {{#if (eq aluno.plano 'anual')}}selected{{/if}}>Anual</option>
+    </select>
+  </div>
+
+  <div class="form-control">
+    <label for="objetivo">Objetivo:</label>
+    <select name="objetivo" required>
+      <option value="">Selecione</option>
+      <option value="emagrecimento" {{#if (eq aluno.objetivo 'emagrecimento')}}selected{{/if}}>Emagrecimento</option>
+      <option value="hipertrofia" {{#if (eq aluno.objetivo 'hipertrofia')}}selected{{/if}}>Hipertrofia</option>
+    </select>
+  </div>
+
+  <input type="submit" value="Atualizar" class="btn">
+</form>
+
+<a href="/alunos" class="btn">Voltar</a>
